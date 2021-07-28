@@ -6,7 +6,7 @@ $getArgs = @{
   packageName   = $env:ChocolateyPackageName
   fileFullPath  = $webFilePath
   url           = 'https://www.mediahuman.com/download/LyricsFinder.exe'
-  checksum      = 'c4c20012308f68ab4aa6a819a50b5a6df5ecc7b4927a69803b85cb917a64c24f'
+  checksum      = '6f84a47a9efda50126b8db7d5acfeeb7a6d678ab407be01a6eed1e0957d576af'
   checksumType  = 'sha256'
 }
 
