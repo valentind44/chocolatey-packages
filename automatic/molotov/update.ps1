@@ -1,25 +1,26 @@
 import-module au
 
-$releases = 'https://desktop-auto-upgrade.molotov.tv/win/manifest.json'
+$downloads = 'https://desktop-app.molotov.tv/stable/win32/x64'
 
 function global:au_GetLatest {
-    $download_page = Invoke-WebRequest -Uri $releases | ConvertFrom-Json
+    # Each line reads "<sha1> Molotov-<version>-full.nupkg <size>"
+    $releases = (New-Object System.Net.WebClient).DownloadString("$downloads/RELEASES")
+    $version = [regex]::Matches($releases, 'Molotov-([\d.]+)-full\.nupkg') |
+        ForEach-Object { [version]$_.Groups[1].Value } | Sort-Object | Select-Object -Last 1
+    if (!$version) { throw "No version found in $downloads/RELEASES" }
     @{
-       URL32   = $download_page.url_ia32
-       URL64   = $download_page.url_x64
-       Version = $download_page.version
+       URL64   = "$downloads/Molotov-$version%20Setup.exe"
+       Version = "$version"
     }
 }
 
 function global:au_SearchReplace {
     @{
         ".\tools\chocolateyinstall.ps1" = @{
-          "(url\s*=\s*)('.*')"      = "`$1'$($Latest.URL32)'"
           "(url64bit\s*=\s*)('.*')"      = "`$1'$($Latest.URL64)'"
-		  "(checksum\s*=\s*)('.*')"      = "`$1'$($Latest.Checksum32)'"
 		  "(checksum64\s*=\s*)('.*')"      = "`$1'$($Latest.Checksum64)'"
         }
     }
 }
 
-update
+update -ChecksumFor 64
