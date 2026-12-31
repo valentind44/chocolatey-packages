@@ -21,7 +21,7 @@ environment:
   # Github token to commit pushed packages to repository
   github_user_repo: valentind44/chocolatey-packages
   github_api_key:
-    secure: dCmUJjqWWh8EGdtojCHafmZg5XE4ZkItC/nGBk95wGlFMrWOzmHPbDOQwK6DGaK0
+    secure: debJzEB+4PWnMy5y4HS70MrwR/jks+lOPd7pn5VwK3lbu9o+CN+kJrnE71XLC3xY
 
 
   # Mail credentials - for error notifications
